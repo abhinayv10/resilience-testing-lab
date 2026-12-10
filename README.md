@@ -28,20 +28,22 @@ This is a chaos-engineering prototype built during the Bosch hackathon (Oct 2026
 
 ## Results at a glance
 
-All figures come from the 43 experiment records in `data/chaos.sqlite3`, made on 2026-10-10 and 2026-10-11 against the live sandbox on one Windows 11 machine. There is no held-out test set: these are repeated measurements of one sandbox under one synthetic workload.
+All figures come from the 88 experiment records in `data/chaos.sqlite3`, made against the live sandbox on one Windows 11 machine: 43 on 2026-10-10 and 2026-10-11, and 45 on 2026-12-10 that injected the 9 scenarios never run before (task 7, [below](#task-7-the-9-scenarios-never-run-before-2026-12-10)). There is no held-out test set: these are repeated measurements of one sandbox under one synthetic workload. The "Before" column is the state before the 2026-12-10 runs ([`score_before.json`](results/task7/2026-12-10/score_before.json)).
 
-| Measure | Result |
-|---|---|
-| Overall resilience score (latest run per scenario) | **67.5 / 100** |
-| Failure scenarios the score covers | **6 of 15** (the other 9 have never been injected live) |
-| Self-healing incidents resolved by the agent | **26 of 27** (the other was ended by an operator's kill switch) |
-| Correct failure class, graded against what was injected | 27 of 27 (AI 12 of 12, rules 15 of 15) |
-| Time from injection to detection | median **3.1 s** (range 2.9 to 13.4 s, 27 incidents) |
-| Time from injection to verified normal service | median 20.9 s (range 14.0 to 28.8 s, 26 incidents) |
-| Application recovery after the fault was removed | median 0.8 s, worst 2.5 s (41 runs, none unverified) |
-| Worst scenario | database crash: severity 80.4 (critical), resilience 36.7 |
-| Experiments recorded | 43: 32 completed, 9 aborted, 2 rejected by the safety policy |
-| Automated tests | 178 passed |
+| Measure | Before (2026-10-11) | Now (2026-12-10) |
+|---|---|---|
+| Overall resilience score (latest run per scenario) | 67.5 / 100 | **80.6 / 100** |
+| Failure scenarios the score covers | 6 of 15 | **15 of 15** |
+| Self-healing incidents resolved by the agent | 26 of 27 (the other was ended by an operator's kill switch) | unchanged: the new runs did not use the agent |
+| Correct failure class, graded against what was injected | 27 of 27 (AI 12 of 12, rules 15 of 15) | unchanged |
+| Time from injection to detection | median 3.1 s (range 2.9 to 13.4 s, 27 incidents) | unchanged |
+| Time from injection to verified normal service | median 20.9 s (range 14.0 to 28.8 s, 26 incidents) | unchanged |
+| Application recovery after the fault was removed | median 0.8 s, worst 2.5 s (41 runs) | median 0.7 s, worst 2.5 s (86 runs, none unverified) |
+| Worst scenario | database crash: severity 80.4 (critical), resilience 36.7 | unchanged |
+| Experiments recorded | 43: 32 completed, 9 aborted, 2 rejected | 88: 54 completed, 32 aborted, 2 rejected by the safety policy |
+| Automated tests | 178 passed | 204 passed |
+
+The score rose because 9 scenarios were added, not because anything was fixed: the 6 earlier scenarios keep exactly the scores they had. Several of the new ones barely touch users (see the table below), so averaging them in raises the mean. Sources: [`score_after.json`](results/task7/2026-12-10/score_after.json), [`sensitivity_after.txt`](results/task7/2026-12-10/sensitivity_after.txt) (from `python docs/sensitivity.py`) and the test run.
 
 Read these with [How far to trust the results](#how-far-to-trust-the-results). In particular, the rules classifier matched the AI model on every incident, so these numbers show no advantage for the AI.
 
@@ -139,6 +141,8 @@ macOS/Linux:
     --hypothesis "Reads keep working while the broker is frozen; uploads stall and recover after unpause"
 .venv/bin/python -m chaos report latest
 ```
+
+`run --fault` accepts all eight fault types; `--latency-ms`, `--loss-pct`, `--cpu-limit` and `--memory-mb` set the fault's parameter, and the safety policy still rejects values outside its limits.
 
 Other commands: `plan`, `plan-run`, `analyze`, `score`, `export`, `retest`, `runs`, `kill`, `rollback`, `unblock`. `python -m chaos <command> --help` lists the options.
 
@@ -316,11 +320,11 @@ Every probe has a 5 s timeout and its own thread, so a hung dependency shows up 
 | `dependency_pause` | | `docker pause` | `docker unpause` | Yes |
 | `dependency_stop` | | `docker stop` | `docker start` | Yes |
 | `network_latency` | `latency_ms` 10 to 3000 | netem sidecar `delay` | Remove sidecar, `tc qdisc del` | Yes |
-| `packet_loss` | `loss_pct` 1 to 60 | netem sidecar `loss` | Remove sidecar, `tc qdisc del` | No recorded run |
-| `cpu_exhaustion` | `cpu_limit` 0.02 to 0.5 | `docker update` CPU quota | `docker update --cpu-quota -1` | No recorded run |
-| `connection_refused` | | iptables sidecar rejects the service port | Remove sidecar, delete the `CHAOS` chain | No recorded run |
-| `memory_exhaustion` | `memory_mb` 6 to 256 | `docker update --memory` | Recreate the container from Compose | No recorded run |
-| `disk_exhaustion` | | Fill the 64 MB tmpfs upload scratch volume | Delete the fill file | No recorded run |
+| `packet_loss` | `loss_pct` 1 to 60 | netem sidecar `loss` | Remove sidecar, `tc qdisc del` | Yes (2026-12-10, 30%) |
+| `cpu_exhaustion` | `cpu_limit` 0.02 to 0.5 | `docker update` CPU quota | `docker update --cpu-quota -1` | Yes (2026-12-10, 0.05 CPU) |
+| `connection_refused` | | iptables sidecar rejects the service port | Remove sidecar, delete the `CHAOS` chain | Yes (2026-12-10) |
+| `memory_exhaustion` | `memory_mb` 6 to 256 | `docker update --memory` | Recreate the container from Compose | Yes (2026-12-10, 64 MB; no effect, see below) |
+| `disk_exhaustion` | | Fill the 64 MB tmpfs upload scratch volume | Delete the fill file | Yes (2026-12-10) |
 
 The database and broker allow the first seven faults. The webserver only allows filling its scratch volume, which lives in memory and cannot touch the host disk. That gives 15 scenarios. [docker_ops.py](chaos/docker_ops.py) is the only module that runs Docker, always with fixed argument lists and never a shell.
 
@@ -432,9 +436,35 @@ These come from the recorded runs. Causes are hypotheses from black-box measurem
 
 **Nothing fails fast.** The measured circuit-breaker check in E1 and E2 found that requests kept waiting about as long at the end of the outage as at the start. A hung dependency costs users the full timeout on every request.
 
-**Recovery is the strong point, once the fault is gone.** The application was back within a median of 0.8 s and at worst 2.5 s of removal, across 41 runs. The damage comes from having no timeouts or fast failure during an outage, not from slow recovery afterwards. This is why the recovery component (98.5%) is well above availability (52.1%).
+**Recovery is the strong point, once the fault is gone.** The application was back within a median of 0.7 s and at worst 2.5 s of removal, across 86 runs. The damage comes from having no timeouts or fast failure during an outage, not from slow recovery afterwards. This is why the recovery component (98.7%) is well above availability (73.7%).
 
 **The one escalation was caused by the operator, and exposed a rough edge.** In E3 (`exp-20261011-070333-81d4`) the kill switch was used at 6.4 s and removed the fault at 6.7 s, before the agent's diagnosis arrived at 15.6 s. The agent named the correct class, its runbook found nothing to do, and its verification then failed with "no requests yet" even though the engine had verified recovery at 12.1 s. So it escalated a problem that was already gone. Verification does not handle a fault removed by someone else while the agent is working. This is a real gap and it is not fixed.
+
+### Task 7: the 9 scenarios never run before (2026-12-10)
+
+Each scenario ran 5 times in a row with one fixed configuration: a 30 s fault, abort above 50% errors or a p95 of 4,000 ms, engine remediation (no agent), rules only (no LLM), normal speed (15 s baseline). Packet loss was 30%, the CPU cap 0.05 CPU and the memory limit 64 MB. All 45 runs had their fault removal and the application's recovery verified; none left the lab BLOCKED. Produced by [`scripts/run_scenarios.py`](scripts/run_scenarios.py); raw results are [`runs.csv`](results/task7/2026-12-10/runs.csv) and [`manifest.json`](results/task7/2026-12-10/manifest.json) (git commit, settings, run ids), and the table below is regenerated with `python scripts/run_scenarios.py --out results/task7/2026-12-10 --rebuild`.
+
+| Fault | Target | Runs: completed / aborted / unrecovered | User-facing error rate during fault (median) | p95 during fault, ms (median; baseline) | First failing request sent, s after injection (median over the runs that had one) | Abort after, s (median) | Recovery, s (median) |
+|---|---|---|---|---|---|---|---|
+| `packet_loss` | db | 5: 0 / 5 / 0 | 0% | 4644 (1127) | 0.9 (2 of 5) | 6.8 | 1.26 |
+| `packet_loss` | broker | 5: 1 / 4 / 0 | 0% | 2993 (1171) | 4.7 (2 of 5) | 16.0 | 1.24 |
+| `cpu_exhaustion` | db | 5: 1 / 4 / 0 | 0% | 3884 (1162) | n/a (0 of 5) | 24.0 | 1.47 |
+| `cpu_exhaustion` | broker | 5: 5 / 0 / 0 | 0% | 1119 (1141) | n/a (0 of 5) | n/a | 0.24 |
+| `connection_refused` | db | 5: 0 / 5 / 0 | 100% | 52 (298) | 0.8 (5 of 5) | 1.5 | 0.53 |
+| `connection_refused` | broker | 5: 0 / 5 / 0 | 33% | 5038 (1194) | 0.8 (5 of 5) | 6.8 | 1.11 |
+| `memory_exhaustion` | db | 5: 5 / 0 / 0 | 0% | 1118 (1159) | n/a (0 of 5) | n/a | 0.29 |
+| `memory_exhaustion` | broker | 5: 5 / 0 / 0 | 0% | 1108 (1159) | n/a (0 of 5) | n/a | 0.39 |
+| `disk_exhaustion` | webserver | 5: 5 / 0 / 0 | 10% | 1103 (1150) | 0.8 (5 of 5) | n/a | 0.64 |
+
+"User-facing" means `web_root`, `api_documents`, `api_status` and `doc_upload`. The probe timeout is 5 s, so a p95 near 5,000 ms means "at least the timeout".
+
+- **A refused database connection is the clearest outage.** Every user-facing request failed, but within about 50 ms rather than after the 5 s timeout, and the engine aborted after a median 1.5 s. So when the database refuses connections, Paperless already fails fast; it is a hung database (pause, latency, loss) that costs users the full timeout.
+- **A refused broker connection hangs instead.** Only `api_status` and `doc_upload` failed (median 33% of user-facing requests), but they waited for the full timeout (p95 5,038 ms). Reads kept working, as with a broker pause.
+- **Packet loss and a CPU-starved database mostly slow things down rather than fail them.** The median user-facing error rate was 0% (the worst single run, database loss #5, had 25%), but the median p95 rose to 4,644 ms for database loss, 2,993 ms for broker loss and 3,884 ms for database CPU, against baselines of about 1,150 ms. The latency threshold aborted 13 of these 15 runs (every abort was on p95, none on errors).
+- **CPU starvation of the broker had no measurable effect** at 0.05 CPU: p95 1,119 ms against a 1,141 ms baseline.
+- **The memory fault did nothing at 64 MB.** No user-facing request failed and the containers stayed running and healthy throughout. After the batch the database used 35 MiB and the broker 7 MiB ([`docker_stats_after.txt`](results/task7/2026-12-10/docker_stats_after.txt)), so 64 MB was above their working set in this small sandbox. This scenario's 99.6 resilience says the limit was too generous, not that Paperless survives memory exhaustion. A lower limit has not been run.
+- **A full upload scratch disk breaks only uploads.** `doc_upload` failed in every run and nothing else did (median 10% of user-facing requests); the threshold never tripped.
+- **Repeats differ.** The first refused-database run scored resilience 37.2 (critical) and the other four 77.1 to 77.3; the score uses the latest run, so it reports 77.1.
 
 **What changed the design.**
 
@@ -447,7 +477,7 @@ These come from the recorded runs. Causes are hypotheses from black-box measurem
 ### What these numbers do not prove
 
 - **Not production.** This is one sandbox on one machine with a synthetic workload, a handful of documents and no concurrent users.
-- **Not full coverage.** The score covers 6 of 15 scenarios. Packet loss, CPU, refused connections, memory and disk faults have no recorded live run; they are covered by unit tests with fakes only.
+- **Coverage is of the catalogue only.** The score now covers all 15 catalogued scenarios, but each new one was run at a single setting (30% loss, 0.05 CPU, 64 MB, 30 s). The memory setting turned out to be above the containers' working set, so memory exhaustion has in effect not been tested.
 - **No demonstrated benefit from AI.** The rules classifier got 15 of 15 and the model 12 of 12. On this evidence the AI adds an explanation, not accuracy.
 - **An easy test for the agent.** It is not told what was injected, but it can read container state, and a paused or stopped container is visible directly. All 27 incidents come from three fault types on two services, repeated, and the classes are a closed list that matches the faults. Correct classification here says little about unfamiliar failures.
 - **Its fixes undo our faults.** Runbooks unpause, start or clear what the lab itself did. Real incidents would need different actions.
@@ -491,7 +521,7 @@ So 67.5 is better read as "somewhere from about 60 to 78". It is useful for comp
 ### Other known limitations
 
 - **Fast-mode results.** The latest campaign used a 10 s baseline (19 samples in `exp-20261011-070158-2889`), not the 15 s the project recommends for reported results.
-- **Not independently re-run.** `data/` is gitignored, so a fresh clone has none of these records and `docs/sensitivity.py` needs your own runs. Docker was stopped when this README was written, so the figures come from the existing records rather than a new campaign.
+- **Not independently re-run.** `data/` is gitignored, so a fresh clone has none of these records and `docs/sensitivity.py` needs your own runs. The 2026-12-10 runs were made with Docker running; the stress-test tables above are from the 6 earlier scenarios, and the same script on all 15 now gives 80.6 for the latest run per scenario, 80.8 for the median run, 85.8 for the best and 74.7 for the worst ([`sensitivity_after.txt`](results/task7/2026-12-10/sensitivity_after.txt)).
 - **Incomplete campaign.** 1 of the 10 recorded campaigns (`camp-20261011-055849-c79b`) is still marked `scanning`; it never finished and has no results. The other 9 finished, 4 with the AI and 5 with rules.
 - **Safety paths tested only with fakes.** The watchdog taking over, a controller crash during a fault, and a sequence stopping on a real BLOCKED state have unit tests but no recorded live run.
 - **Detection needs traffic.** It relies on the synthetic workload. A slow sandbox with p95 near the 5 s timeout has timeouts in its own baseline, which raises the bar for an anomaly (see `exp-20261010-115439-c325`, baseline p95 5,812 ms).
@@ -517,6 +547,7 @@ Everything is generated under `data/` (gitignored) except the secrets file.
 | `data/exports/<run_id>.json` | One evidence file per run, from `python -m chaos export` | `evidence` (`config`, `timestamps`, `hypothesis`, `preflight`, `metrics`, `container_health`, `impact`, `failed_checks`, `abort`, `rollback`, `recovery`, `logs`, `safety_events`) and `analysis` |
 | `data/findings-report.txt` | Plain-text report across all experiments, from `python -m chaos report findings` | Score, dependencies, plan, measured results, ranked weaknesses and fixes. The copy on disk is from 2026-10-10 and predates the campaigns |
 | `data/serve.log`, `data/up.log` | Logs of `serve` and `up` | Plain text |
+| `results/task7/<date>/` (committed) | Output of `scripts/run_scenarios.py` | `manifest.json` (git commit, settings, timings, run ids, outcome per run, per-scenario summary), `runs.csv` (one row per run: outcome, abort reason, time to first failure and to abort, recovery time, error rate per probe and phase), plus the logs and scores captured around the batch |
 | `sandbox/.env` | Generated secrets (gitignored) | Database password, Paperless secret key and admin credentials |
 
 ## Project structure
@@ -589,7 +620,7 @@ macOS/Linux:
 .venv/bin/python -m pytest -q
 ```
 
-**178 passed**, in a little over 2 minutes. No test needs Docker.
+**204 passed**, in a little under 3 minutes. No test needs Docker.
 
 The suite does not load the dashboard. It was checked by driving headless Chrome at 390, 1,100, 1,440 and 1,920 px: tab switching, chart hover, citation highlighting, an empty database and the controller going away. Docker was stopped, so it has not been looked at during a live experiment. The checkboxes on the confirmation step, **Start resilience scan** and the kill switch were not clicked in this version.
 
@@ -603,6 +634,7 @@ The tests use in-memory fakes for Docker and Paperless ([tests/fakes.py](tests/f
 | [test_engine.py](tests/test_engine.py) | 18 | Lifecycle, automatic abort, kill switch, rollback failure and BLOCKED, overlap and stale leases, crash recovery |
 | [test_safety_policy.py](tests/test_safety_policy.py) | 30 | Allowlist, limits, injection attempts, threshold maths |
 | [test_watchdog_discovery_api.py](tests/test_watchdog_discovery_api.py) | 10 | Watchdog, discovery, API status codes |
+| [test_task7_batch.py](tests/test_task7_batch.py) | 26 | `run` accepting every fault with its parameter, the fixed task 7 settings passing the safety policy, the batch's per-run measurements and summary, and the batch stopping on BLOCKED |
 
 ## Differences from the original plan
 
@@ -610,7 +642,7 @@ The repository has no separate plan document. "Planned" below means the design r
 
 | Planned | Built | Why |
 |---|---|---|
-| Two fault types, pause and latency, on the database and broker (4 scenarios) | Eight fault types and 15 scenarios | The campaign proposes an experiment for every weak point the scan finds, and those needed more than two faults. Only 6 scenarios have live data so far |
+| Two fault types, pause and latency, on the database and broker (4 scenarios) | Eight fault types and 15 scenarios | The campaign proposes an experiment for every weak point the scan finds, and those needed more than two faults. All 15 have live data since 2026-12-10 |
 | Faults abort on thresholds | Self-healing mode holds the fault, and breaches are recorded | A threshold abort removed the fault in about 6 s, leaving the agent nothing to fix |
 | Agents have no tools | The campaign's execution agent has one tool, `inject_fault` | It refuses anything that does not exactly match an approved experiment, so the AI still cannot change what was approved |
 | A multi-tab dashboard (Overview, Experiments, Findings) | Two pages, Overview and Scan & inject | The campaign covers planning, running and findings in one flow |
@@ -620,7 +652,7 @@ The repository has no separate plan document. "Planned" below means the design r
 
 ## Future work
 
-- Run the 9 untested scenarios live and raise coverage above 6 of 15.
+- Re-run memory exhaustion with a limit below the containers' working set (the 64 MB run had no effect), and try more than one setting for the other new faults.
 - Make the agent's verification handle a fault removed by someone else (the E3 gap).
 - Apply one recommended fix, such as database timeouts with an explicit 503, and use `retest` to measure the change.
 - Re-run all scenarios at normal speed with one fixed configuration, to remove mixed settings from the score's spread.

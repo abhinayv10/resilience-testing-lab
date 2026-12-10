@@ -1,0 +1,730 @@
+{
+  "task": "PLAN.md task 7: never-run fault scenarios",
+  "date": "2026-12-10",
+  "started": "2026-12-10T17:56:28+0530",
+  "git_sha": "c5101841f555172e67515b542f08e81e36178b7a-dirty",
+  "seed": null,
+  "seed_note": "the workload has no random component; no seed is used",
+  "settings": {
+    "duration_s": 30,
+    "max_error_rate": 0.5,
+    "max_p95_latency_ms": 4000,
+    "params": {
+      "packet_loss": {
+        "loss_pct": 30
+      },
+      "cpu_exhaustion": {
+        "cpu_limit": 0.05
+      },
+      "memory_exhaustion": {
+        "memory_mb": 64
+      }
+    },
+    "repeats": 5,
+    "remediation": "engine",
+    "llm": "none (deterministic rules only)"
+  },
+  "timings": {
+    "pre_baseline_s": 15.0,
+    "post_observe_s": 10.0,
+    "monitor_tick_s": 1.0,
+    "recovery_success_streak": 3,
+    "removal_retries": 3
+  },
+  "scenarios": [
+    [
+      "packet_loss",
+      "db"
+    ],
+    [
+      "packet_loss",
+      "broker"
+    ],
+    [
+      "cpu_exhaustion",
+      "db"
+    ],
+    [
+      "cpu_exhaustion",
+      "broker"
+    ],
+    [
+      "connection_refused",
+      "db"
+    ],
+    [
+      "connection_refused",
+      "broker"
+    ],
+    [
+      "memory_exhaustion",
+      "db"
+    ],
+    [
+      "memory_exhaustion",
+      "broker"
+    ],
+    [
+      "disk_exhaustion",
+      "webserver"
+    ]
+  ],
+  "db": "C:\\Users\\abhin\\Desktop\\Projects\\chaos-paperless\\data\\chaos.sqlite3",
+  "stopped_early": null,
+  "finished": "2026-12-10T18:43:51+0530",
+  "rebuilt": "2026-12-10T18:47:43+0530",
+  "runs": [
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "repeat": 1,
+      "run_id": "exp-20261210-122630-748c",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4078ms > limit 4000ms over 5 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "repeat": 2,
+      "run_id": "exp-20261210-122719-3b72",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4307ms > limit 4000ms over 7 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "repeat": 3,
+      "run_id": "exp-20261210-122810-ab0d",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5016ms > limit 4000ms over 7 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "repeat": 4,
+      "run_id": "exp-20261210-122900-aa01",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4644ms > limit 4000ms over 10 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "repeat": 5,
+      "run_id": "exp-20261210-122953-e6b4",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5031ms > limit 4000ms over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "repeat": 1,
+      "run_id": "exp-20261210-123042-f02b",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "repeat": 2,
+      "run_id": "exp-20261210-123154-f20f",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4396ms > limit 4000ms over 14 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "repeat": 3,
+      "run_id": "exp-20261210-123255-404c",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5037ms > limit 4000ms over 8 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "repeat": 4,
+      "run_id": "exp-20261210-123343-a1d1",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5034ms > limit 4000ms over 13 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "repeat": 5,
+      "run_id": "exp-20261210-123439-fd39",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4187ms > limit 4000ms over 13 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "repeat": 1,
+      "run_id": "exp-20261210-123540-ea95",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4267ms > limit 4000ms over 8 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "repeat": 2,
+      "run_id": "exp-20261210-123648-89bf",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5027ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "repeat": 3,
+      "run_id": "exp-20261210-123756-7ce2",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4386ms > limit 4000ms over 10 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "repeat": 4,
+      "run_id": "exp-20261210-123858-bd34",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 4731ms > limit 4000ms over 8 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "repeat": 5,
+      "run_id": "exp-20261210-124002-adba",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "repeat": 1,
+      "run_id": "exp-20261210-124114-3c68",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "repeat": 2,
+      "run_id": "exp-20261210-124224-b276",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "repeat": 3,
+      "run_id": "exp-20261210-124335-5225",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "repeat": 4,
+      "run_id": "exp-20261210-124445-122e",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "repeat": 5,
+      "run_id": "exp-20261210-124556-3240",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "repeat": 1,
+      "run_id": "exp-20261210-124706-c2f4",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: error rate 100% > limit 50% over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "repeat": 2,
+      "run_id": "exp-20261210-124751-2b94",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: error rate 100% > limit 50% over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "repeat": 3,
+      "run_id": "exp-20261210-124836-ad1b",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: error rate 100% > limit 50% over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "repeat": 4,
+      "run_id": "exp-20261210-124921-8c6b",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: error rate 100% > limit 50% over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "repeat": 5,
+      "run_id": "exp-20261210-125006-889d",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: error rate 100% > limit 50% over 4 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "repeat": 1,
+      "run_id": "exp-20261210-125051-2916",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5038ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "repeat": 2,
+      "run_id": "exp-20261210-125144-e48d",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5037ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "repeat": 3,
+      "run_id": "exp-20261210-125238-50f9",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5043ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "repeat": 4,
+      "run_id": "exp-20261210-125331-f77f",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5037ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "repeat": 5,
+      "run_id": "exp-20261210-125424-bd53",
+      "state": "aborted",
+      "result": "aborted_threshold",
+      "abort_reason": "automatic abort: p95 latency 5048ms > limit 4000ms over 9 probes",
+      "outcome": "aborted"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "repeat": 1,
+      "run_id": "exp-20261210-125515-ae5c",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "repeat": 2,
+      "run_id": "exp-20261210-125629-cdcf",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "repeat": 3,
+      "run_id": "exp-20261210-125747-3cb4",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "repeat": 4,
+      "run_id": "exp-20261210-125902-af3a",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "repeat": 5,
+      "run_id": "exp-20261210-130017-68a7",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "repeat": 1,
+      "run_id": "exp-20261210-130132-dd5c",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "repeat": 2,
+      "run_id": "exp-20261210-130247-4ebf",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "repeat": 3,
+      "run_id": "exp-20261210-130402-bd81",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "repeat": 4,
+      "run_id": "exp-20261210-130516-142b",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "repeat": 5,
+      "run_id": "exp-20261210-130632-6365",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "repeat": 1,
+      "run_id": "exp-20261210-130749-af8c",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "repeat": 2,
+      "run_id": "exp-20261210-130902-d53f",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "repeat": 3,
+      "run_id": "exp-20261210-131015-80c8",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "repeat": 4,
+      "run_id": "exp-20261210-131128-64d1",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "repeat": 5,
+      "run_id": "exp-20261210-131240-43f0",
+      "state": "completed",
+      "result": "completed",
+      "abort_reason": "",
+      "outcome": "completed"
+    }
+  ],
+  "summary": [
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "runs": 5,
+      "outcomes": {
+        "aborted": 5
+      },
+      "median_first_failure_s": 0.915,
+      "runs_with_failure": 2,
+      "median_recovery_time_s": 1.26,
+      "median_threshold_abort_s": 6.78,
+      "median_baseline_crit_p95_ms": 1127,
+      "median_fault_crit_p95_ms": 4644,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "runs": 5,
+      "outcomes": {
+        "completed": 1,
+        "aborted": 4
+      },
+      "median_first_failure_s": 4.74,
+      "runs_with_failure": 2,
+      "median_recovery_time_s": 1.24,
+      "median_threshold_abort_s": 15.975,
+      "median_baseline_crit_p95_ms": 1171,
+      "median_fault_crit_p95_ms": 2993,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "runs": 5,
+      "outcomes": {
+        "aborted": 4,
+        "completed": 1
+      },
+      "median_first_failure_s": null,
+      "runs_with_failure": 0,
+      "median_recovery_time_s": 1.47,
+      "median_threshold_abort_s": 23.975,
+      "median_baseline_crit_p95_ms": 1162,
+      "median_fault_crit_p95_ms": 3884,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "runs": 5,
+      "outcomes": {
+        "completed": 5
+      },
+      "median_first_failure_s": null,
+      "runs_with_failure": 0,
+      "median_recovery_time_s": 0.24,
+      "median_threshold_abort_s": null,
+      "median_baseline_crit_p95_ms": 1141,
+      "median_fault_crit_p95_ms": 1119,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "runs": 5,
+      "outcomes": {
+        "aborted": 5
+      },
+      "median_first_failure_s": 0.79,
+      "runs_with_failure": 5,
+      "median_recovery_time_s": 0.53,
+      "median_threshold_abort_s": 1.54,
+      "median_baseline_crit_p95_ms": 298,
+      "median_fault_crit_p95_ms": 52,
+      "median_fault_crit_err": 1.0,
+      "median_fault_err": {
+        "web_root": 1.0,
+        "api_documents": 1.0,
+        "api_status": 1.0,
+        "doc_upload": 1.0,
+        "doc_processing": null
+      }
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "runs": 5,
+      "outcomes": {
+        "aborted": 5
+      },
+      "median_first_failure_s": 0.82,
+      "runs_with_failure": 5,
+      "median_recovery_time_s": 1.11,
+      "median_threshold_abort_s": 6.78,
+      "median_baseline_crit_p95_ms": 1194,
+      "median_fault_crit_p95_ms": 5038,
+      "median_fault_crit_err": 0.333,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 1.0,
+        "doc_upload": 1.0,
+        "doc_processing": null
+      }
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "runs": 5,
+      "outcomes": {
+        "completed": 5
+      },
+      "median_first_failure_s": null,
+      "runs_with_failure": 0,
+      "median_recovery_time_s": 0.29,
+      "median_threshold_abort_s": null,
+      "median_baseline_crit_p95_ms": 1159,
+      "median_fault_crit_p95_ms": 1118,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "runs": 5,
+      "outcomes": {
+        "completed": 5
+      },
+      "median_first_failure_s": null,
+      "runs_with_failure": 0,
+      "median_recovery_time_s": 0.39,
+      "median_threshold_abort_s": null,
+      "median_baseline_crit_p95_ms": 1159,
+      "median_fault_crit_p95_ms": 1108,
+      "median_fault_crit_err": 0.0,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 0.0,
+        "doc_processing": 0.0
+      }
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "runs": 5,
+      "outcomes": {
+        "completed": 5
+      },
+      "median_first_failure_s": 0.85,
+      "runs_with_failure": 5,
+      "median_recovery_time_s": 0.64,
+      "median_threshold_abort_s": null,
+      "median_baseline_crit_p95_ms": 1150,
+      "median_fault_crit_p95_ms": 1103,
+      "median_fault_crit_err": 0.095,
+      "median_fault_err": {
+        "web_root": 0.0,
+        "api_documents": 0.0,
+        "api_status": 0.0,
+        "doc_upload": 1.0,
+        "doc_processing": null
+      }
+    }
+  ]
+}

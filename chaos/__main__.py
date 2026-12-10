@@ -164,16 +164,23 @@ def cmd_baseline(a) -> int:
     return 0 if run["state"] == "completed" else 1
 
 
+def run_config(a) -> ExperimentConfig:
+    """ExperimentConfig from parsed `run` arguments. Structural checks only;
+    the safety policy (validate_config) is applied by the engine's preflight."""
+    return ExperimentConfig(
+        name=a.name, hypothesis=a.hypothesis, fault_type=a.fault, target=a.target,
+        duration_s=a.duration, latency_ms=a.latency_ms, loss_pct=a.loss_pct,
+        cpu_limit=a.cpu_limit, memory_mb=a.memory_mb,
+        thresholds=Thresholds(max_error_rate=a.max_error_rate, max_p95_latency_ms=a.max_p95_ms,
+                              window_s=a.window, min_samples=a.min_samples),
+    )
+
+
 def cmd_run(a) -> int:
     e = _engine()
     e.recover_on_startup()
     try:
-        cfg = ExperimentConfig(
-            name=a.name, hypothesis=a.hypothesis, fault_type=a.fault, target=a.target,
-            duration_s=a.duration, latency_ms=a.latency_ms,
-            thresholds=Thresholds(max_error_rate=a.max_error_rate, max_p95_latency_ms=a.max_p95_ms,
-                                  window_s=a.window, min_samples=a.min_samples),
-        )
+        cfg = run_config(a)
     except Exception as ex:  # noqa: BLE001
         print("invalid config:", ex)
         return 2
@@ -442,10 +449,7 @@ def cmd_serve(a) -> int:
     return 0
 
 
-def main(argv=None) -> int:
-    for stream in (sys.stdout, sys.stderr):  # reports use non-ASCII marks; Windows consoles default to cp1252
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", errors="replace")
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m chaos", description="Paperless-ngx chaos lab")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("up", help="generate secrets, build helper image, start the sandbox").set_defaults(fn=cmd_up)
@@ -461,9 +465,12 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_baseline)
     p = sub.add_parser("run", help="run one bounded experiment")
     p.add_argument("--target", required=True)
-    p.add_argument("--fault", default=config.FAULT_PAUSE, choices=[config.FAULT_PAUSE, config.FAULT_LATENCY])
+    p.add_argument("--fault", default=config.FAULT_PAUSE, choices=list(config.ALL_FAULTS))
     p.add_argument("--duration", type=int, default=30)
-    p.add_argument("--latency-ms", type=int, default=None)
+    p.add_argument("--latency-ms", type=int, default=None, help="network_latency only")
+    p.add_argument("--loss-pct", type=int, default=None, help="packet_loss only")
+    p.add_argument("--cpu-limit", type=float, default=None, help="cpu_exhaustion only, in CPUs")
+    p.add_argument("--memory-mb", type=int, default=None, help="memory_exhaustion only")
     p.add_argument("--max-error-rate", type=float, default=0.5)
     p.add_argument("--max-p95-ms", type=int, default=4000)
     p.add_argument("--window", type=int, default=10)
@@ -509,7 +516,14 @@ def main(argv=None) -> int:
     p = sub.add_parser("serve", help="start the API + dashboard")
     p.add_argument("--port", type=int, default=config.CONTROLLER_PORT)
     p.set_defaults(fn=cmd_serve)
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # reports use non-ASCII marks; Windows consoles default to cp1252
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    a = build_parser().parse_args(argv)
     return a.fn(a)
 
 

@@ -1,0 +1,120 @@
+{
+  "score": 67.5,
+  "capped_unrecovered": false,
+  "unrecovered_runs": [],
+  "components": {
+    "availability": 0.521,
+    "performance": 0.641,
+    "recovery": 0.985
+  },
+  "weights": {
+    "availability": 0.5,
+    "performance": 0.2,
+    "recovery": 0.3
+  },
+  "experiments_analysed": 41,
+  "counts": {
+    "completed": 32,
+    "aborted": 9,
+    "inconclusive": 0,
+    "unrecovered": 0
+  },
+  "scenarios_scored": 6,
+  "scenarios_total": 15,
+  "coverage": 0.4,
+  "untested_scenarios": [
+    [
+      "packet_loss",
+      "broker"
+    ],
+    [
+      "packet_loss",
+      "db"
+    ],
+    [
+      "cpu_exhaustion",
+      "broker"
+    ],
+    [
+      "cpu_exhaustion",
+      "db"
+    ],
+    [
+      "connection_refused",
+      "broker"
+    ],
+    [
+      "connection_refused",
+      "db"
+    ],
+    [
+      "memory_exhaustion",
+      "broker"
+    ],
+    [
+      "memory_exhaustion",
+      "db"
+    ],
+    [
+      "disk_exhaustion",
+      "webserver"
+    ]
+  ],
+  "per_scenario": [
+    {
+      "fault_type": "dependency_pause",
+      "target": "broker",
+      "run_id": "exp-20261011-064145-dff0",
+      "resilience": 82.0,
+      "severity": 50.1,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_pause",
+      "target": "db",
+      "run_id": "exp-20261011-061711-c985",
+      "resilience": 61.6,
+      "severity": 69.0,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_stop",
+      "target": "broker",
+      "run_id": "exp-20261011-070243-e0d5",
+      "resilience": 80.3,
+      "severity": 30.5,
+      "severity_category": "medium",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_stop",
+      "target": "db",
+      "run_id": "exp-20261011-070158-2889",
+      "resilience": 36.7,
+      "severity": 80.4,
+      "severity_category": "critical",
+      "status": "completed"
+    },
+    {
+      "fault_type": "network_latency",
+      "target": "broker",
+      "run_id": "exp-20261010-183013-4d92",
+      "resilience": 91.2,
+      "severity": 40.5,
+      "severity_category": "medium",
+      "status": "completed"
+    },
+    {
+      "fault_type": "network_latency",
+      "target": "db",
+      "run_id": "exp-20261011-064229-d63b",
+      "resilience": 53.2,
+      "severity": 73.2,
+      "severity_category": "high",
+      "status": "completed"
+    }
+  ],
+  "note": "Score covers only the scenarios listed; it is not a statement about faults outside this catalogue."
+}

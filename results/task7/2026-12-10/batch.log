@@ -1,0 +1,93 @@
+﻿catalog scenarios with no recorded run: [('packet_loss', 'broker'), ('packet_loss', 'db'), ('cpu_exhaustion', 'broker'), ('cpu_exhaustion', 'db'), ('connection_refused', 'broker'), ('connection_refused', 'db'), ('memory_exhaustion', 'broker'), ('memory_exhaustion', 'db'), ('disk_exhaustion', 'webserver')]
+17:56:30 start packet_loss on db #1
+   exp-20261210-122630-748c: aborted (aborted_threshold) automatic abort: p95 latency 4078ms > limit 4000ms over 5 probes recovery=1.26s
+17:57:19 start packet_loss on db #2
+   exp-20261210-122719-3b72: aborted (aborted_threshold) automatic abort: p95 latency 4307ms > limit 4000ms over 7 probes recovery=1.54s
+17:58:10 start packet_loss on db #3
+   exp-20261210-122810-ab0d: aborted (aborted_threshold) automatic abort: p95 latency 5016ms > limit 4000ms over 7 probes recovery=1.09s
+17:59:00 start packet_loss on db #4
+   exp-20261210-122900-aa01: aborted (aborted_threshold) automatic abort: p95 latency 4644ms > limit 4000ms over 10 probes recovery=1.61s
+17:59:53 start packet_loss on db #5
+   exp-20261210-122953-e6b4: aborted (aborted_threshold) automatic abort: p95 latency 5031ms > limit 4000ms over 4 probes recovery=0.55s
+18:00:42 start packet_loss on broker #1
+   exp-20261210-123042-f02b: completed (completed)  recovery=1.03s
+18:01:54 start packet_loss on broker #2
+   exp-20261210-123154-f20f: aborted (aborted_threshold) automatic abort: p95 latency 4396ms > limit 4000ms over 14 probes recovery=1.35s
+18:02:55 start packet_loss on broker #3
+   exp-20261210-123255-404c: aborted (aborted_threshold) automatic abort: p95 latency 5037ms > limit 4000ms over 8 probes recovery=1.24s
+18:03:43 start packet_loss on broker #4
+   exp-20261210-123343-a1d1: aborted (aborted_threshold) automatic abort: p95 latency 5034ms > limit 4000ms over 13 probes recovery=0.16s
+18:04:39 start packet_loss on broker #5
+   exp-20261210-123439-fd39: aborted (aborted_threshold) automatic abort: p95 latency 4187ms > limit 4000ms over 13 probes recovery=1.9s
+18:05:40 start cpu_exhaustion on db #1
+   exp-20261210-123540-ea95: aborted (aborted_threshold) automatic abort: p95 latency 4267ms > limit 4000ms over 8 probes recovery=1.12s
+18:06:48 start cpu_exhaustion on db #2
+   exp-20261210-123648-89bf: aborted (aborted_threshold) automatic abort: p95 latency 5027ms > limit 4000ms over 9 probes recovery=1.76s
+18:07:56 start cpu_exhaustion on db #3
+   exp-20261210-123756-7ce2: aborted (aborted_threshold) automatic abort: p95 latency 4386ms > limit 4000ms over 10 probes recovery=1.47s
+18:08:58 start cpu_exhaustion on db #4
+   exp-20261210-123858-bd34: aborted (aborted_threshold) automatic abort: p95 latency 4731ms > limit 4000ms over 8 probes recovery=1.78s
+18:10:02 start cpu_exhaustion on db #5
+   exp-20261210-124002-adba: completed (completed)  recovery=0.26s
+18:11:14 start cpu_exhaustion on broker #1
+   exp-20261210-124114-3c68: completed (completed)  recovery=0.6s
+18:12:24 start cpu_exhaustion on broker #2
+   exp-20261210-124224-b276: completed (completed)  recovery=0.24s
+18:13:35 start cpu_exhaustion on broker #3
+   exp-20261210-124335-5225: completed (completed)  recovery=0.28s
+18:14:45 start cpu_exhaustion on broker #4
+   exp-20261210-124445-122e: completed (completed)  recovery=0.21s
+18:15:56 start cpu_exhaustion on broker #5
+   exp-20261210-124556-3240: completed (completed)  recovery=0.06s
+18:17:06 start connection_refused on db #1
+   exp-20261210-124706-c2f4: aborted (aborted_threshold) automatic abort: error rate 100% > limit 50% over 4 probes recovery=0.42s
+18:17:51 start connection_refused on db #2
+   exp-20261210-124751-2b94: aborted (aborted_threshold) automatic abort: error rate 100% > limit 50% over 4 probes recovery=0.4s
+18:18:36 start connection_refused on db #3
+   exp-20261210-124836-ad1b: aborted (aborted_threshold) automatic abort: error rate 100% > limit 50% over 4 probes recovery=0.64s
+18:19:21 start connection_refused on db #4
+   exp-20261210-124921-8c6b: aborted (aborted_threshold) automatic abort: error rate 100% > limit 50% over 4 probes recovery=0.53s
+18:20:06 start connection_refused on db #5
+   exp-20261210-125006-889d: aborted (aborted_threshold) automatic abort: error rate 100% > limit 50% over 4 probes recovery=0.77s
+18:20:51 start connection_refused on broker #1
+   exp-20261210-125051-2916: aborted (aborted_threshold) automatic abort: p95 latency 5038ms > limit 4000ms over 9 probes recovery=1.06s
+18:21:44 start connection_refused on broker #2
+   exp-20261210-125144-e48d: aborted (aborted_threshold) automatic abort: p95 latency 5037ms > limit 4000ms over 9 probes recovery=1.03s
+18:22:38 start connection_refused on broker #3
+   exp-20261210-125238-50f9: aborted (aborted_threshold) automatic abort: p95 latency 5043ms > limit 4000ms over 9 probes recovery=1.11s
+18:23:31 start connection_refused on broker #4
+   exp-20261210-125331-f77f: aborted (aborted_threshold) automatic abort: p95 latency 5037ms > limit 4000ms over 9 probes recovery=1.18s
+18:24:24 start connection_refused on broker #5
+   exp-20261210-125424-bd53: aborted (aborted_threshold) automatic abort: p95 latency 5048ms > limit 4000ms over 9 probes recovery=1.76s
+18:25:15 start memory_exhaustion on db #1
+   exp-20261210-125515-ae5c: completed (completed)  recovery=0.47s
+18:26:29 start memory_exhaustion on db #2
+   exp-20261210-125629-cdcf: completed (completed)  recovery=1.75s
+18:27:47 start memory_exhaustion on db #3
+   exp-20261210-125747-3cb4: completed (completed)  recovery=0.26s
+18:29:02 start memory_exhaustion on db #4
+   exp-20261210-125902-af3a: completed (completed)  recovery=0.24s
+18:30:17 start memory_exhaustion on db #5
+   exp-20261210-130017-68a7: completed (completed)  recovery=0.29s
+18:31:32 start memory_exhaustion on broker #1
+   exp-20261210-130132-dd5c: completed (completed)  recovery=0.3s
+18:32:47 start memory_exhaustion on broker #2
+   exp-20261210-130247-4ebf: completed (completed)  recovery=0.36s
+18:34:02 start memory_exhaustion on broker #3
+   exp-20261210-130402-bd81: completed (completed)  recovery=0.51s
+18:35:16 start memory_exhaustion on broker #4
+   exp-20261210-130516-142b: completed (completed)  recovery=1.96s
+18:36:32 start memory_exhaustion on broker #5
+   exp-20261210-130632-6365: completed (completed)  recovery=0.39s
+18:37:49 start disk_exhaustion on webserver #1
+   exp-20261210-130749-af8c: completed (completed)  recovery=0.65s
+18:39:02 start disk_exhaustion on webserver #2
+   exp-20261210-130902-d53f: completed (completed)  recovery=0.66s
+18:40:15 start disk_exhaustion on webserver #3
+   exp-20261210-131015-80c8: completed (completed)  recovery=0.64s
+18:41:28 start disk_exhaustion on webserver #4
+   exp-20261210-131128-64d1: completed (completed)  recovery=0.46s
+18:42:40 start disk_exhaustion on webserver #5
+   exp-20261210-131240-43f0: completed (completed)  recovery=0.51s
+results in results\task7\2026-12-10
+exit=0

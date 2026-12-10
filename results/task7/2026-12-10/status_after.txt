@@ -1,0 +1,10 @@
+﻿  [PASS] docker engine reachable: 29.8.2
+  [PASS] webserver running, not paused, healthy: state=running health=healthy paused=False
+  [PASS] db running, not paused, healthy: state=running health=healthy paused=False
+  [PASS] broker running, not paused, healthy: state=running health=healthy paused=False
+  [PASS] no leftover fault sidecars: 0 found
+  [PASS] app probe api_status: db=OK redis=OK celery=OK (1325ms)
+  [PASS] app probe api_documents: count=529 (59ms)
+blocked: None
+active fault marker: None
+lock holder: None

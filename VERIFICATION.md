@@ -45,3 +45,32 @@ both agents ran in their deterministic `rules` mode. The LLM path is covered by 
 Not verified: a real LLM provider end to end, the new dashboard tabs in a browser (their API calls and element ids
 were checked, the rendering was not looked at), `retest` against the live sandbox, and a sequence stopping on a real
 BLOCKED state (unit tests only).
+
+# Task 7 verification (2026-12-10, same machine, Docker Desktop engine 29.8.2)
+
+PLAN.md task 7, first chaos item: run the 9 catalogue scenarios that had never been injected live, 5 repeats each,
+with fixed settings. All numbers below come from `data/chaos.sqlite3` through the files in
+[`results/task7/2026-12-10/`](results/task7/2026-12-10/). The batch ran from 17:56 to 18:43 IST at commit
+`c510184` plus the uncommitted task 7 changes (recorded as `-dirty` in `manifest.json`).
+
+| # | Step | Evidence |
+|---|---|---|
+| 1 | The 9 untested scenarios | `scripts/run_scenarios.py --check-only` compared `catalog.scenarios()` with the recorded experiments: packet_loss, cpu_exhaustion, connection_refused, memory_exhaustion on db and broker, and disk_exhaustion on webserver. This matched the planned list exactly |
+| 2 | CLI covers every fault | `python -m chaos run --fault` now accepts all 8 fault types, with `--loss-pct`, `--cpu-limit` and `--memory-mb`. Limits are still enforced by `validate_config` in the engine's preflight (tests: 90% loss, missing `cpu_limit`, `memory_mb` on a pause, disk on db are all rejected) |
+| 3 | Environment before | `up` (containers already running, all healthy), `seed` (3 uploads processed), `status` all PASS, not blocked. Baseline `baseline-20261210-122550-94b4`, 30 s: 0% errors on every probe, api_documents p95 443 ms, api_status p95 1,479 ms |
+| 4 | Fixed settings | 30 s fault; abort at 50% errors or p95 4,000 ms (window 10 s, 3 samples); engine remediation; rules only; normal speed (15 s baseline, 10 s post-observation). Loss 30%, CPU 0.05, memory 64 MB. No seed: the workload has no random part |
+| 5 | 45 runs | 45 of 45 injected; 22 completed, 23 aborted by threshold, 0 rejected, 0 unrecovered. Fault removal and application recovery verified on every run (recovery median 0.64 s, worst 1.96 s). The batch never stopped early and the lab was never BLOCKED. Per-run rows: `runs.csv`; log: `batch.log` |
+| 6 | Analysis and score | `analyze all` (rules, 86 runs, exit 0; earlier exports were rules too, so no LLM analysis was replaced). Score 67.5 -> **80.6**, coverage 6/15 -> **15/15**, analysed 41 -> 86 (54 completed, 32 aborted, 0 inconclusive, 0 unrecovered). Components: availability 52.1% -> 73.7%, performance 64.1% -> 73.0%, recovery 98.5% -> 98.7%. The 6 earlier scenarios' scores did not change. Files: `score_before.json`, `score_after.json`, `score_after.txt`, `sensitivity_after.txt` |
+| 7 | Export and status after | `export all`: 86 evidence files in `data/exports/`. `status` all PASS, not blocked, no active-fault marker, no lock holder (`status_after.txt`). `down` without `--volumes` (`down.log`) |
+
+Per-scenario results are in the README's [Task 7 section](README.md#task-7-the-9-scenarios-never-run-before-2026-12-10).
+
+- **Unit tests:** `pytest -q` -> 204 passed (178 before, 26 new in `tests/test_task7_batch.py`).
+- **Memory fault had no effect.** With a 64 MB limit no request failed and the containers stayed healthy. Memory use
+  after the batch was 35 MiB (db) and 7 MiB (broker) (`docker_stats_after.txt`), so the limit was above the working
+  set. The memory scenarios are covered by the score but have not really been stress-tested.
+- **The latest run decides a scenario's score.** The first refused-database run scored resilience 37.2 and the last
+  77.1; the score reports 77.1.
+
+Not verified: memory exhaustion below the working set, any setting other than the one above for the new faults,
+the self-healing agent on the new faults (all runs used engine remediation), and `retest`.

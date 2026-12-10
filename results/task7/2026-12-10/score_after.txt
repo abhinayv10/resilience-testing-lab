@@ -1,0 +1,21 @@
+﻿Overall resilience: 80.6/100
+Coverage: 15/15 scenarios; 86 experiments analysed {'completed': 54, 'aborted': 32, 'inconclusive': 0, 'unrecovered': 0}
+  availability  74%  (weight 50%)
+  performance   73%  (weight 20%)
+  recovery      99%  (weight 30%)
+  connection_refused broker  resilience 89.0  severity 28.7 medium  [aborted] exp-20261210-125424-bd53
+  connection_refused db      resilience 77.1  severity 39.5 medium  [aborted] exp-20261210-125006-889d
+  cpu_exhaustion    broker  resilience 99.6  severity 1.7 none  [completed] exp-20261210-124556-3240
+  cpu_exhaustion    db      resilience 88.3  severity 52.6 high  [completed] exp-20261210-124002-adba
+  dependency_pause  broker  resilience 82.0  severity 50.1 high  [completed] exp-20261011-064145-dff0
+  dependency_pause  db      resilience 61.6  severity 69.0 high  [completed] exp-20261011-061711-c985
+  dependency_stop   broker  resilience 80.3  severity 30.5 medium  [completed] exp-20261011-070243-e0d5
+  dependency_stop   db      resilience 36.7  severity 80.4 critical  [completed] exp-20261011-070158-2889
+  disk_exhaustion   webserver resilience 84.1  severity 17.9 low  [completed] exp-20261210-131240-43f0
+  memory_exhaustion broker  resilience 99.7  severity 0.8 none  [completed] exp-20261210-130632-6365
+  memory_exhaustion db      resilience 99.6  severity 1.2 none  [completed] exp-20261210-130017-68a7
+  network_latency   broker  resilience 91.2  severity 40.5 medium  [completed] exp-20261010-183013-4d92
+  network_latency   db      resilience 53.2  severity 73.2 high  [completed] exp-20261011-064229-d63b
+  packet_loss       broker  resilience 91.1  severity 40.9 medium  [aborted] exp-20261210-123439-fd39
+  packet_loss       db      resilience 75.8  severity 58.2 high  [aborted] exp-20261210-122953-e6b4
+Score covers only the scenarios listed; it is not a statement about faults outside this catalogue.

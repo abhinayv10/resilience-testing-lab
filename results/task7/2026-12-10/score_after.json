@@ -1,0 +1,164 @@
+{
+  "score": 80.6,
+  "capped_unrecovered": false,
+  "unrecovered_runs": [],
+  "components": {
+    "availability": 0.737,
+    "performance": 0.73,
+    "recovery": 0.987
+  },
+  "weights": {
+    "availability": 0.5,
+    "performance": 0.2,
+    "recovery": 0.3
+  },
+  "experiments_analysed": 86,
+  "counts": {
+    "completed": 54,
+    "aborted": 32,
+    "inconclusive": 0,
+    "unrecovered": 0
+  },
+  "scenarios_scored": 15,
+  "scenarios_total": 15,
+  "coverage": 1.0,
+  "untested_scenarios": [],
+  "per_scenario": [
+    {
+      "fault_type": "connection_refused",
+      "target": "broker",
+      "run_id": "exp-20261210-125424-bd53",
+      "resilience": 89.0,
+      "severity": 28.7,
+      "severity_category": "medium",
+      "status": "aborted"
+    },
+    {
+      "fault_type": "connection_refused",
+      "target": "db",
+      "run_id": "exp-20261210-125006-889d",
+      "resilience": 77.1,
+      "severity": 39.5,
+      "severity_category": "medium",
+      "status": "aborted"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "broker",
+      "run_id": "exp-20261210-124556-3240",
+      "resilience": 99.6,
+      "severity": 1.7,
+      "severity_category": "none",
+      "status": "completed"
+    },
+    {
+      "fault_type": "cpu_exhaustion",
+      "target": "db",
+      "run_id": "exp-20261210-124002-adba",
+      "resilience": 88.3,
+      "severity": 52.6,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_pause",
+      "target": "broker",
+      "run_id": "exp-20261011-064145-dff0",
+      "resilience": 82.0,
+      "severity": 50.1,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_pause",
+      "target": "db",
+      "run_id": "exp-20261011-061711-c985",
+      "resilience": 61.6,
+      "severity": 69.0,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_stop",
+      "target": "broker",
+      "run_id": "exp-20261011-070243-e0d5",
+      "resilience": 80.3,
+      "severity": 30.5,
+      "severity_category": "medium",
+      "status": "completed"
+    },
+    {
+      "fault_type": "dependency_stop",
+      "target": "db",
+      "run_id": "exp-20261011-070158-2889",
+      "resilience": 36.7,
+      "severity": 80.4,
+      "severity_category": "critical",
+      "status": "completed"
+    },
+    {
+      "fault_type": "disk_exhaustion",
+      "target": "webserver",
+      "run_id": "exp-20261210-131240-43f0",
+      "resilience": 84.1,
+      "severity": 17.9,
+      "severity_category": "low",
+      "status": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "broker",
+      "run_id": "exp-20261210-130632-6365",
+      "resilience": 99.7,
+      "severity": 0.8,
+      "severity_category": "none",
+      "status": "completed"
+    },
+    {
+      "fault_type": "memory_exhaustion",
+      "target": "db",
+      "run_id": "exp-20261210-130017-68a7",
+      "resilience": 99.6,
+      "severity": 1.2,
+      "severity_category": "none",
+      "status": "completed"
+    },
+    {
+      "fault_type": "network_latency",
+      "target": "broker",
+      "run_id": "exp-20261010-183013-4d92",
+      "resilience": 91.2,
+      "severity": 40.5,
+      "severity_category": "medium",
+      "status": "completed"
+    },
+    {
+      "fault_type": "network_latency",
+      "target": "db",
+      "run_id": "exp-20261011-064229-d63b",
+      "resilience": 53.2,
+      "severity": 73.2,
+      "severity_category": "high",
+      "status": "completed"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "broker",
+      "run_id": "exp-20261210-123439-fd39",
+      "resilience": 91.1,
+      "severity": 40.9,
+      "severity_category": "medium",
+      "status": "aborted"
+    },
+    {
+      "fault_type": "packet_loss",
+      "target": "db",
+      "run_id": "exp-20261210-122953-e6b4",
+      "resilience": 75.8,
+      "severity": 58.2,
+      "severity_category": "high",
+      "status": "aborted"
+    }
+  ],
+  "note": "Score covers only the scenarios listed; it is not a statement about faults outside this catalogue."
+}

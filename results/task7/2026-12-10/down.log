@@ -1,0 +1,16 @@
+﻿pre-teardown rollback: verified []
+  Container paperless-chaos-webserver-1 Stopping 
+ Container paperless-chaos-webserver-1 Stopped 
+ Container paperless-chaos-webserver-1 Removing 
+ Container paperless-chaos-webserver-1 Removed 
+ Container paperless-chaos-db-1 Stopping 
+ Container paperless-chaos-broker-1 Stopping 
+ Container paperless-chaos-broker-1 Stopped 
+ Container paperless-chaos-broker-1 Removing 
+ Container paperless-chaos-broker-1 Removed 
+ Container paperless-chaos-db-1 Stopped 
+ Container paperless-chaos-db-1 Removing 
+ Container paperless-chaos-db-1 Removed 
+ Network paperless-chaos_default Removing 
+ Network paperless-chaos_default Removed 
+

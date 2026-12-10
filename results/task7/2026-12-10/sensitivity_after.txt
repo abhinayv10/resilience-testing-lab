@@ -1,0 +1,38 @@
+﻿Scenario                      runs  resilience min/median/max  severity min/median/max
+connection_refused broker       5    88.9  89.2  98.0           14.1  28.5  28.7
+connection_refused db           5    37.2  77.1  77.3           39.4  39.4  80.1
+cpu_exhaustion broker           5    98.9  99.6  99.8            0.8   1.0   4.3
+cpu_exhaustion db               5    82.0  82.5  88.3           52.6  53.0  53.1
+dependency_pause broker         6    80.5  81.7  82.4           30.0  50.1  50.1
+dependency_pause db            10    36.6  46.6  63.2           69.0  78.4  80.5
+dependency_stop broker          6    80.3  85.2  95.5           28.7  32.1  50.3
+dependency_stop db              4    36.7  36.8  54.0           77.8  80.3  80.4
+disk_exhaustion webserver       5    84.0  84.1  84.1           17.8  17.9  17.9
+memory_exhaustion broker        5    98.5  99.6  99.7            0.8   0.9   2.7
+memory_exhaustion db            5    98.1  99.6  99.8            0.8   1.2   6.1
+network_latency broker          2    90.2  90.7  91.2           40.5  42.5  44.4
+network_latency db             11    42.3  63.6  74.1           45.5  69.3  80.5
+packet_loss broker              5    90.9  93.9  95.4           26.1  37.1  40.9
+packet_loss db                  5    75.8  82.2  84.7           52.9  53.0  58.2
+
+Overall score under different choices of run per scenario
+  latest run (what the product reports): 80.6
+  median run: 80.8
+  best run:   85.8
+  worst run:  74.7
+
+Overall score under other weights (availability/performance/recovery)
+  shipped 50/20/30: 80.6
+  equal: 81.5
+  availability 70/15/15: 76.7
+  recovery 30/20/50: 86.1
+
+Self-healing incidents: {'resolved': 26, 'escalated': 1}
+Correct final diagnosis by the source of the first attempt, and correct on the first attempt:
+  first attempt: 27 of 27
+  llm: 12 of 12
+  rules: 15 of 15
+Seconds from injection to detect: n=27 median=3.1 min=2.9 max=13.4
+Seconds from injection to verified: n=26 median=20.9 min=14.0 max=28.8
+
+Recovery after fault removal: n=86 median=0.7s max=2.5s; injected runs without verified recovery: 0

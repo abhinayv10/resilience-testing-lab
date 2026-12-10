@@ -1,0 +1,3 @@
+﻿paperless-chaos-broker-1 7.043MiB / 7.605GiB
+paperless-chaos-db-1 34.93MiB / 7.605GiB
+paperless-chaos-webserver-1 1.033GiB / 7.605GiB
